@@ -63,4 +63,3 @@ h2{font:700 15px 'Bricolage Grotesque',Figtree,sans-serif;margin:4px 0 0;color:v
  .head h1{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.legend img{width:22px;height:22px;object-fit:contain}

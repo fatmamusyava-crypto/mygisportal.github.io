@@ -1,158 +1,79 @@
 <!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
-        <meta name="mobile-web-app-capable" content="yes">
-        <meta name="apple-mobile-web-app-capable" content="yes">
-        <link rel="stylesheet" href="./resources/ol.css">
-        <link rel="stylesheet" href="resources/fontawesome-all.min.css">
-        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
-        <link rel="stylesheet" href="./resources/qgis2web.css">
-        <style>
-:root{--navy:#0b1728;--panel:#101f33;--panel2:#142941;--line:rgba(190,220,239,.14);--teal:#36d6c4;--mint:#a4f3df;--ink:#edf7fb;--muted:#9bb1c5;--gold:#ffc978}
-*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#071321;font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink)}
-#map{position:absolute;inset:0;width:100%;height:100vh;background:#dce8e7}
-.topbar{position:absolute;z-index:1200;top:16px;left:18px;right:18px;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border:1px solid var(--line);border-radius:18px;background:rgba(8,22,39,.91);box-shadow:0 14px 40px rgba(0,0,0,.25);backdrop-filter:blur(18px)}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#45e1cb,#2393b5);color:#06212d;font-size:18px}.brand-copy{min-width:0}.brand-copy strong{display:block;font-size:14px;letter-spacing:.09em;font-weight:800}.brand-copy span{display:block;margin-top:3px;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.top-tag{border:1px solid rgba(54,214,196,.3);border-radius:999px;padding:8px 12px;color:var(--mint);font-size:11px;white-space:nowrap}
-.sidebar{position:absolute;z-index:1100;left:18px;top:94px;bottom:18px;width:326px;overflow:auto;padding:17px;border:1px solid var(--line);border-radius:20px;background:rgba(8,22,39,.94);box-shadow:0 16px 44px rgba(0,0,0,.28);backdrop-filter:blur(18px)}
-.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--teal);font-weight:800;text-transform:uppercase}.sidebar h2{font-size:20px;line-height:1.2;margin:7px 0 5px}.intro{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 15px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0 18px}.stat{padding:12px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(25,49,72,.92),rgba(12,29,48,.92))}.stat b{display:block;font-size:22px;color:#f4ffff}.stat span{display:block;margin-top:3px;color:var(--muted);font-size:10px;letter-spacing:.04em}
-.section{border-top:1px solid var(--line);padding-top:15px;margin-top:14px}.section-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;font-weight:750}.step{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(54,214,196,.13);color:var(--teal);font-size:11px}
-.field-label{display:block;margin:10px 0 6px;font-size:10px;color:#b8cbd9;font-weight:650;letter-spacing:.04em}.field,select{width:100%;height:39px;border:1px solid rgba(180,211,232,.2);border-radius:10px;padding:0 11px;background:#10243a;color:#effaff;outline:none;font:inherit;font-size:12px}.field:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(54,214,196,.1)}
-.btn{width:100%;border:0;border-radius:10px;padding:11px 12px;margin-top:9px;background:linear-gradient(110deg,#4de0c9,#6ac9e6);color:#06212d;font-size:11px;font-weight:800;cursor:pointer;transition:.2s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.alt{background:#19334a;color:#d8edf5;border:1px solid var(--line)}.btn.ghost{background:transparent;border:1px solid rgba(54,214,196,.35);color:var(--mint)}
-.help{font-size:10px;color:var(--muted);line-height:1.5;margin:8px 1px 0}.status{margin-top:10px;padding:9px 10px;border-radius:9px;background:rgba(54,214,196,.08);border:1px solid rgba(54,214,196,.15);color:#aeece1;font-size:10px;line-height:1.5;min-height:34px}
-.map-note{position:absolute;z-index:900;left:365px;bottom:18px;padding:9px 13px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(8,22,39,.82);color:#eaf6fa;font-size:10px;backdrop-filter:blur(10px)}
-.ol-control button{background:rgba(8,22,39,.9)!important;color:#eafcff!important;border-radius:8px!important}.ol-control button:hover{background:#168f91!important}.ol-scale-line{left:360px!important;bottom:19px!important;background:rgba(8,22,39,.78)!important;border:1px solid var(--line);border-radius:7px;padding:4px 7px}.ol-scale-line-inner{color:#fff!important;border-color:#fff!important}
-.ol-control.layer-switcher{top:96px!important;right:18px!important;background:transparent!important}.ol-control.layer-switcher button{top:0!important;right:0!important;position:relative!important}.ol-control.layer-switcher .panel{margin-top:6px!important;padding:14px!important;background:rgba(8,22,39,.94)!important;color:#edf7fb!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:0 14px 35px rgba(0,0,0,.25)!important;backdrop-filter:blur(16px)}.ol-control.layer-switcher .panel label{color:#edf7fb!important;font-size:11px}
-.ol-popup{background:rgba(8,22,39,.95)!important;color:#fff!important;border:1px solid var(--line)!important;border-radius:12px!important}.ol-popup:after{border-top-color:rgba(8,22,39,.95)!important}
-@media(max-width:760px){.topbar{top:8px;left:8px;right:8px;height:56px;padding:0 12px}.brand-mark{width:32px;height:32px}.brand-copy strong{font-size:11px}.brand-copy span{font-size:8px}.top-tag{font-size:9px;padding:6px 8px}.sidebar{left:8px;top:auto;bottom:8px;width:min(330px,calc(100% - 16px));max-height:47vh;padding:13px;border-radius:16px}.sidebar h2{font-size:17px}.stats{margin:9px 0 12px}.stat{padding:8px}.stat b{font-size:18px}.section{padding-top:10px;margin-top:10px}.map-note{display:none}.ol-control.layer-switcher{top:74px!important;right:8px!important}.ol-scale-line{left:8px!important;bottom:calc(47vh + 18px)!important}}
-        </style>
-
-        <title>YOGYA MARKET | WebGIS Aksesibilitas Pasar</title>
-    </head>
-	
-    <body>
-      <div class="topbar">
-        <div class="brand"><div class="brand-mark"><i class="fas fa-map-marked-alt"></i></div><div class="brand-copy"><strong>YOGYA MARKET</strong><span>Geospatial insight · Kota Yogyakarta</span></div></div>
-        <div class="top-tag"><i class="fas fa-circle" style="font-size:7px;margin-right:6px"></i> INTERACTIVE WEBGIS</div>
-      </div>
-      <aside class="sidebar">
-        <div class="eyebrow">Urban retail intelligence</div>
-        <h2>Pasar Tradisional<br>Kota Yogyakarta</h2>
-        <p class="intro">Jelajahi persebaran pasar, pahami jangkauan spasial, dan ukur jarak antar lokasi melalui alat analisis interaktif.</p>
-        <div class="stats">
-          <div class="stat"><b id="market-count">—</b><span>LOKASI PASAR</span></div>
-          <div class="stat"><b id="district-count">—</b><span>KECAMATAN</span></div>
-        </div>
-        <div class="section">
-          <div class="section-head"><span class="step">01</span> Analisis jangkauan pasar</div>
-          <label class="field-label" for="market-select">PILIH PASAR</label>
-          <select id="market-select"><option value="">Memuat data pasar…</option></select>
-          <label class="field-label" for="buffer-radius">RADIUS LAYANAN (METER)</label>
-          <input class="field" id="buffer-radius" type="number" min="50" max="10000" step="50" value="500">
-          <button class="btn" id="create-buffer"><i class="fas fa-bullseye"></i>&nbsp; Buat zona jangkauan</button>
-          <button class="btn alt" id="clear-buffer"><i class="fas fa-eraser"></i>&nbsp; Hapus zona</button>
-          <p class="help">Zona jangkauan berbentuk buffer radius lurus dari titik pasar, bukan waktu tempuh perjalanan.</p>
-          <div class="status" id="buffer-status">Pilih pasar dan radius untuk memulai analisis.</div>
-        </div>
-        <div class="section">
-          <div class="section-head"><span class="step">02</span> Ukur jarak</div>
-          <button class="btn ghost" id="measure-distance"><i class="fas fa-ruler"></i>&nbsp; Mulai ukur jarak</button>
-          <button class="btn alt" id="clear-measure"><i class="fas fa-times"></i>&nbsp; Hapus pengukuran</button>
-          <div class="status" id="measure-status">Aktifkan alat, lalu klik beberapa titik pada peta. Klik dua kali untuk mengakhiri garis.</div>
-        </div>
-        <div class="section">
-          <div class="section-head"><span class="step">03</span> Navigasi peta</div>
-          <button class="btn alt" id="reset-view"><i class="fas fa-crosshairs"></i>&nbsp; Kembali ke cakupan kota</button>
-          <p class="help">Gunakan panel layer di kanan atas untuk mengatur tampilan pasar, sungai, batas kecamatan, dan basemap.</p>
-        </div>
-      </aside>
-      <div class="map-note"><i class="fas fa-info-circle"></i>&nbsp; Klik ikon pasar untuk melihat atribut lokasi.</div>
-        <div id="map">
-            <div id="popup" class="ol-popup">
-                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
-                <div id="popup-content"></div>
-            </div>
-			
-        </div>
-        <script src="resources/qgis2web_expressions.js"></script>
-        <script src="./resources/functions.js"></script>
-        <script src="./resources/ol.js"></script>
-        <script src="./resources/ol-layerswitcher.js"></script>
-        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
-        <script src="resources/olms.js"></script>
-        <script src="layers/BatasAdministrasiKecamatan_1.js"></script><script src="layers/Sungai_2.js"></script><script src="layers/PasarTradisional_3.js"></script>
-        <script src="styles/BatasAdministrasiKecamatan_1_style.js"></script><script src="styles/Sungai_2_style.js"></script><script src="styles/PasarTradisional_3_style.js"></script>
-        <script src="./layers/layers.js" type="text/javascript"></script> 
-        <script src="./resources/Autolinker.min.js"></script>
-        <script src="./resources/qgis2web.js"></script>  
-
-		<script>
-
-        var scaleLineControl = new ol.control.ScaleLine({
-
-            units: 'metric',
-            bar: true,
-            steps: 4,
-            text: true
-        });
-
-
-        map.addControl(scaleLineControl);
-
-        // YOGYA MARKET: tools analisis spasial interaktif
-        (function () {
-            const marketFeatures = lyr_PasarTradisional_3.getSource().getFeatures();
-            const marketSelect = document.getElementById('market-select');
-            const marketCount = document.getElementById('market-count');
-            const districtCount = document.getElementById('district-count');
-            const bufferStatus = document.getElementById('buffer-status');
-            const measureStatus = document.getElementById('measure-status');
-            const bufferSource = new ol.source.Vector();
-            const bufferLayer = new ol.layer.Vector({source:bufferSource, style:new ol.style.Style({
-                fill:new ol.style.Fill({color:'rgba(54,214,196,.20)'}),
-                stroke:new ol.style.Stroke({color:'#20bfae',width:2.5,lineDash:[8,5]}),
-                image:new ol.style.Circle({radius:7,fill:new ol.style.Fill({color:'#ffc978'}),stroke:new ol.style.Stroke({color:'#fff',width:2})})
-            })});
-            bufferLayer.set('title','Analisis jangkauan pasar'); map.addLayer(bufferLayer);
-            const measureSource = new ol.source.Vector();
-            const measureLayer = new ol.layer.Vector({source:measureSource,style:new ol.style.Style({stroke:new ol.style.Stroke({color:'#f5a94c',width:3}),image:new ol.style.Circle({radius:5,fill:new ol.style.Fill({color:'#f5a94c'}),stroke:new ol.style.Stroke({color:'#fff',width:2})})})});
-            measureLayer.set('title','Pengukuran jarak'); map.addLayer(measureLayer);
-            let drawMeasure = null;
-            const districtNames = new Set();
-            lyr_BatasAdministrasiKecamatan_1.getSource().getFeatures().forEach(f=>{const n=f.get('namobj');if(n)districtNames.add(n)});
-            marketCount.textContent = marketFeatures.length.toLocaleString('id-ID');
-            districtCount.textContent = districtNames.size.toLocaleString('id-ID');
-            marketFeatures.sort((a,b)=>(a.get('nama_pasar')||'').localeCompare(b.get('nama_pasar')||'', 'id'));
-            marketFeatures.forEach((f,i)=>{const name=f.get('nama_pasar')||('Pasar '+(i+1));const opt=document.createElement('option');opt.value=String(i);opt.textContent=name;marketSelect.appendChild(opt);});
-
-            function chosenFeature(){const i=Number(marketSelect.value);return Number.isInteger(i)?marketFeatures[i]:null;}
-            document.getElementById('create-buffer').addEventListener('click',function(){
-                const f=chosenFeature(), radius=Number(document.getElementById('buffer-radius').value);
-                if(!f){bufferStatus.textContent='Pilih salah satu pasar terlebih dahulu.';return;}
-                if(!Number.isFinite(radius)||radius<50||radius>10000){bufferStatus.textContent='Radius harus berada pada rentang 50–10.000 meter.';return;}
-                bufferSource.clear(); const center=f.getGeometry().getCoordinates();
-                const ring=new ol.Feature(new ol.geom.Circle(center,radius));ring.set('nama_pasar',f.get('nama_pasar'));ring.set('radius_m',radius);bufferSource.addFeature(ring);
-                const marker=new ol.Feature(new ol.geom.Point(center));bufferSource.addFeature(marker);
-                map.getView().animate({center:center,zoom:15,duration:550});
-                bufferStatus.textContent='Zona '+radius.toLocaleString('id-ID')+' m dibuat di sekitar '+f.get('nama_pasar')+'.';
-            });
-            document.getElementById('clear-buffer').addEventListener('click',()=>{bufferSource.clear();bufferStatus.textContent='Zona jangkauan telah dihapus.';});
-            document.getElementById('measure-distance').addEventListener('click',()=>{
-                if(drawMeasure)map.removeInteraction(drawMeasure);
-                drawMeasure=new ol.interaction.Draw({source:measureSource,type:'LineString'});map.addInteraction(drawMeasure);
-                measureStatus.textContent='Klik titik awal dan titik berikutnya pada peta; klik dua kali untuk selesai.';
-                drawMeasure.once('drawend',e=>{const meters=e.feature.getGeometry().getLength();measureStatus.textContent='Jarak garis: '+(meters>=1000?(meters/1000).toFixed(2)+' km':meters.toFixed(1)+' m')+'.';map.removeInteraction(drawMeasure);drawMeasure=null;});
-            });
-            document.getElementById('clear-measure').addEventListener('click',()=>{if(drawMeasure){map.removeInteraction(drawMeasure);drawMeasure=null;}measureSource.clear();measureStatus.textContent='Hasil pengukuran dihapus.';});
-            document.getElementById('reset-view').addEventListener('click',()=>{map.getView().animate({center:ol.proj.fromLonLat([110.3695,-7.8014]),zoom:13,duration:650});});
-            marketSelect.addEventListener('change',()=>{const f=chosenFeature();if(f){map.getView().animate({center:f.getGeometry().getCoordinates(),zoom:15,duration:500});bufferStatus.textContent='Lokasi dipilih: '+f.get('nama_pasar')+'. Tentukan radius zona jangkauan.';}});
-        })();
-
-    </script>
-  
-    </body>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="initial-scale=1,width=device-width">
+<title>WebGIS Pasar Tradisional Kota Yogyakarta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./resources/ol.css">
+<link rel="stylesheet" href="resources/fontawesome-all.min.css">
+<link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+<link rel="stylesheet" href="./resources/qgis2web.css">
+<link rel="stylesheet" href="./resources/pasar.css">
+</head>
+<body>
+<div class="app">
+<aside class="panel">
+  <div class="awning" aria-hidden="true"></div>
+  <header class="head">
+    <h1>Pasar Tradisional<br>Kota Yogyakarta</h1>
+    <p id="summary"></p>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="on" data-tab="pasar">Pasar</button>
+    <button data-tab="stat">Statistik</button>
+    <button data-tab="peta">Peta</button>
+  </nav>
+  <section class="pane" data-pane="pasar">
+    <input id="q" type="search" placeholder="Cari nama pasar" aria-label="Cari nama pasar">
+    <select id="kec" aria-label="Filter kecamatan"><option value="">Semua kecamatan</option></select>
+    <button id="near" class="btn">Pasar terdekat dari lokasi saya</button>
+    <p id="nearmsg" class="note" hidden></p>
+    <ul id="nearlist" class="list near"></ul>
+    <p id="count" class="note"></p>
+    <ul id="list" class="list"></ul>
+  </section>
+  <section class="pane" data-pane="stat" hidden>
+    <p class="note">Jumlah pasar tiap kecamatan. Klik untuk memfilter peta.</p>
+    <ul id="bars" class="bars"></ul>
+    <p id="zero" class="note"></p>
+  </section>
+  <section class="pane" data-pane="peta" hidden>
+    <h2>Peta dasar</h2>
+    <div class="seg" id="base">
+      <button data-b="Jalan" class="on">Google</button>
+      <button data-b="OSM">Standar</button>
+      <button data-b="Satelit">Satelit</button>
+    </div>
+    <h2>Legenda</h2>
+    <ul class="legend">
+      <li><img src="styles/legend/PasarTradisional_3.png" alt="">Pasar tradisional</li>
+      <li><img src="styles/legend/Sungai_2.png" alt="">Sungai</li>
+      <li><img src="styles/legend/BatasAdministrasiKecamatan_1.png" alt="">Batas kecamatan</li>
+    </ul>
+    <p class="note">Sumber data: Geoportal Kota Yogyakarta (geoportal.jogjakota.go.id).</p>
+  </section>
+</aside>
+<main id="map">
+  <div id="popup" class="ol-popup">
+    <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+    <div id="popup-content"></div>
+  </div>
+</main>
+</div>
+<script src="resources/qgis2web_expressions.js"></script>
+<script src="./resources/functions.js"></script>
+<script src="./resources/ol.js"></script>
+<script src="./resources/ol-layerswitcher.js"></script>
+<script src="resources/olms.js"></script>
+<script src="layers/BatasAdministrasiKecamatan_1.js"></script><script src="layers/Sungai_2.js"></script><script src="layers/PasarTradisional_3.js"></script>
+<script src="styles/BatasAdministrasiKecamatan_1_style.js"></script><script src="styles/Sungai_2_style.js"></script><script src="styles/PasarTradisional_3_style.js"></script>
+<script src="./layers/layers.js" type="text/javascript"></script>
+<script src="./resources/Autolinker.min.js"></script>
+<script src="./resources/qgis2web.js"></script>
+<script>map.addControl(new ol.control.ScaleLine({units:'metric',bar:false,text:false}));</script>
+<script src="./resources/pasar.js"></script>
+</body>
 </html>

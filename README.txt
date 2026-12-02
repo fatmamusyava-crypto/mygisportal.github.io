@@ -17,6 +17,3 @@ immediately by opening the "index.html" file.
 Example:
 
 "https://www.example.com/my-map/index.html"
-
-Basemap: OpenStreetMap standard tiles (no API key required).
-Attribution: © OpenStreetMap contributors — https://www.openstreetmap.org/copyright

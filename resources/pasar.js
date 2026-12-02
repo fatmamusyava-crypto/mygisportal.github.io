@@ -28,12 +28,7 @@ fields(S,{namobj:'Nama',remark:'Keterangan'});
 // --- gaya peta
 var st={q:'',kec:''};
 var vis=function(f){return(!st.kec||f.get('kec')===st.kec)&&(!st.q||f.get('nama_pasar').toLowerCase().indexOf(st.q)>-1)};
-var txt=function(t,o){return new ol.style.Text(Object.assign({text:t,font:'600 12px Figtree,system-ui,sans-serif',fill:new ol.style.Fill({color:'#22302A'}),stroke:new ol.style.Stroke({color:'#fff',width:3})},o))};
-var ramp=['rgba(238,243,236,.55)','rgba(207,227,210,.7)','rgba(156,199,170,.7)','rgba(95,163,130,.7)','rgba(47,122,92,.75)'];
-K.setStyle(function(f){return[new ol.style.Style({fill:new ol.style.Fill({color:ramp[Math.min(f.get('pasar'),4)]}),stroke:new ol.style.Stroke({color:'#fff',width:1.5}),text:txt(kn(f),{font:'700 11px Figtree,system-ui,sans-serif',fill:new ol.style.Fill({color:'#2c4a3d'})})})]});
-var riv=new ol.style.Style({stroke:new ol.style.Stroke({color:'#2F86C4',width:1.6,lineCap:'round'})});
-S.setStyle(function(){return[riv]});
-P.setStyle(function(f,res){return vis(f)?[new ol.style.Style({image:new ol.style.Circle({radius:8,fill:new ol.style.Fill({color:'#D2392B'}),stroke:new ol.style.Stroke({color:'#fff',width:2.5})}),text:res<4?txt(f.get('nama_pasar'),{offsetY:-17,font:'700 12px Figtree,system-ui,sans-serif'}):undefined})]:[]});
+P.setStyle(function(f,res){return vis(f)?style_PasarTradisional_3(f,res):[]});
 
 // --- peta dasar
 var mk=function(t,u,a){return new ol.layer.Tile({title:t,type:'base',visible:false,source:new ol.source.XYZ({url:u,attributions:a,maxZoom:19})})};
@@ -44,7 +39,7 @@ map.getLayers().insertAt(0,bases.OSM);map.getLayers().insertAt(0,bases.Satelit);
 function mark(){Object.keys(bases).forEach(function(k){if(bases[k].getVisible())$$('#base button').forEach(function(b){b.classList.toggle('on',b.dataset.b===k)})})}
 function setBase(n){Object.keys(bases).forEach(function(k){bases[k].setVisible(k===n)})}
 Object.keys(bases).forEach(function(k){bases[k].on('change:visible',mark)});
-setBase('OSM');
+setBase('Jalan');
 $$('#base button').forEach(function(b){b.onclick=function(){setBase(b.dataset.b)}});
 try{layerSwitcher.renderPanel()}catch(e){}
 

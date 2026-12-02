@@ -43,8 +43,8 @@
   <section class="pane" data-pane="peta" hidden>
     <h2>Peta dasar</h2>
     <div class="seg" id="base">
-      <button data-b="Terang" class="on">Terang</button>
-      <button data-b="Jalan">Jalan</button>
+      <button data-b="OSM" class="on">Standar</button>
+      <button data-b="Jalan">Google</button>
       <button data-b="Satelit">Satelit</button>
     </div>
     <h2>Legenda</h2>
@@ -76,7 +76,7 @@
 <script src="./layers/layers.js" type="text/javascript"></script>
 <script src="./resources/Autolinker.min.js"></script>
 <script src="./resources/qgis2web.js"></script>
-<script>map.addControl(new ol.control.ScaleLine({units:'metric',bar:true,steps:4,text:true}));</script>
+<script>map.addControl(new ol.control.ScaleLine({units:'metric',bar:false,text:false}));</script>
 <script src="./resources/pasar.js"></script>
 </body>
 </html>

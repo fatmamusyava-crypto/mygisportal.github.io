@@ -36,14 +36,15 @@ S.setStyle(function(){return[riv]});
 P.setStyle(function(f,res){return vis(f)?[new ol.style.Style({image:new ol.style.Circle({radius:8,fill:new ol.style.Fill({color:'#D2392B'}),stroke:new ol.style.Stroke({color:'#fff',width:2.5})}),text:res<4?txt(f.get('nama_pasar'),{offsetY:-17,font:'700 12px Figtree,system-ui,sans-serif'}):undefined})]:[]});
 
 // --- peta dasar
-var mk=function(u,a){return new ol.layer.Tile({title:'x',type:'base',visible:false,displayInLayerSwitcher:false,source:new ol.source.XYZ({url:u,attributions:a,maxZoom:19})})};
+var mk=function(t,u,a){return new ol.layer.Tile({title:t,type:'base',visible:false,source:new ol.source.XYZ({url:u,attributions:a,maxZoom:19})})};
 var bases={Jalan:lyr_GoogleRoad_0,
- Terang:mk('https://{a-d}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png','© OpenStreetMap © CARTO'),
- Satelit:mk('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}','Esri')};
-lyr_GoogleRoad_0.set('displayInLayerSwitcher',false);
-map.getLayers().insertAt(0,bases.Terang);map.getLayers().insertAt(0,bases.Satelit);
-function setBase(n){Object.keys(bases).forEach(function(k){bases[k].setVisible(k===n)});$$('#base button').forEach(function(b){b.classList.toggle('on',b.dataset.b===n)})}
-setBase('Terang');
+ OSM:mk('OpenStreetMap','https://tile.openstreetmap.org/{z}/{x}/{y}.png','© OpenStreetMap contributors'),
+ Satelit:mk('Satelit','https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}','Esri')};
+map.getLayers().insertAt(0,bases.OSM);map.getLayers().insertAt(0,bases.Satelit);
+function mark(){Object.keys(bases).forEach(function(k){if(bases[k].getVisible())$$('#base button').forEach(function(b){b.classList.toggle('on',b.dataset.b===k)})})}
+function setBase(n){Object.keys(bases).forEach(function(k){bases[k].setVisible(k===n)})}
+Object.keys(bases).forEach(function(k){bases[k].on('change:visible',mark)});
+setBase('OSM');
 $$('#base button').forEach(function(b){b.onclick=function(){setBase(b.dataset.b)}});
 try{layerSwitcher.renderPanel()}catch(e){}
 
@@ -100,6 +101,7 @@ $('#near').onclick=function(){
 function tab(n){$$('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===n)});$$('.pane').forEach(function(p){p.hidden=p.dataset.pane!==n})}
 $$('.tabs button').forEach(function(b){b.onclick=function(){tab(b.dataset.tab)}});
 
-render();map.updateSize();
+render();map.updateSize();view.fit(home,{size:map.getSize()});
 window.addEventListener('resize',function(){map.updateSize()});
+window.addEventListener('load',function(){map.updateSize();view.fit(home,{size:map.getSize()})});
 })();

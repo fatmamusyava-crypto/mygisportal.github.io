@@ -2,14 +2,13 @@ var wms_layers = [];
 
 
         var lyr_GoogleRoad_0 = new ol.layer.Tile({
-            'title': 'Google Road',
+            'title': 'OpenStreetMap',
             'type':'base',
             'opacity': 1.000000,
-            
-            
             source: new ol.source.XYZ({
-            attributions: '<a href="https://www.google.at/permissions/geoguidelines/attr-guide.html">Map data ©2015 Google</a>',
-                url: 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}'
+                attributions: '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>',
+                url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                crossOrigin: 'anonymous'
             })
         });
 var format_BatasAdministrasiKecamatan_1 = new ol.format.GeoJSON();
